@@ -64,14 +64,14 @@ Object oJugadorSelect is a cWebView
 
         Object ojugadorNacionalidad is a cWebColumn
             Entry_Item jugador.Nacionalidad
-            Set psCaption to "jugador.Nacionalidad"
-            Set piWidth to 600
+            Set psCaption to "Nacionalidad"
+            Set piWidth to 260
         End_Object 
 
-        Object oequipoID is a cWebColumn
-            Entry_Item equipo.ID
-            Set psCaption to "jugador.EquipoID"
-            Set piWidth to 100
+        Object oequipoNombre is a cWebColumn
+            Entry_Item equipo.Nombre
+            Set psCaption to "Equipo"
+            Set piWidth to 350
         End_Object 
 
         Object oDetailButton is a cWebColumnButton
@@ -168,8 +168,6 @@ WebRegisterPath ntNavigateForward oJugadorZoom
 
             Case (NavigateData.eNavigateType = nfFromChild)
                 // If from child, this is a probably a parent lookup from a Zoom
-                WebSet pbRender of oNewButton to False
-                WebSet pbRender of oDetailButton to False
                 Case Break
 
             Case (NavigateData.eNavigateType = nfFromMain)

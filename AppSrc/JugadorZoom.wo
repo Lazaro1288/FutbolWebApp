@@ -1,4 +1,4 @@
-﻿// C:\DataFlex Projects\FutbolWebApp\AppSrc\JugadorZoom.wo
+// C:\DataFlex Projects\FutbolWebApp\AppSrc\JugadorZoom.wo
 // Detalle jugador
 //
 
@@ -7,7 +7,7 @@ Use cWebPanel.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
-Use cWebButton.pkg
+Use cWebCombo.pkg
 
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
@@ -23,15 +23,15 @@ Object oJugadorZoom is a cWebView
     Set piMaxWidth to 1024
 
     Object oliga_DD is a cligaDataDictionary
-    End_Object 
+    End_Object
 
     Object oequipo_DD is a cequipoDataDictionary
         Set DDO_Server To oliga_DD
-    End_Object 
+    End_Object
 
     Object ojugador_DD is a cjugadorDataDictionary
         Set DDO_Server To oequipo_DD
-    End_Object 
+    End_Object
 
     Set Main_DD To ojugador_DD
     Set Server  To ojugador_DD
@@ -47,7 +47,7 @@ Object oJugadorZoom is a cWebView
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "ID"
-        End_Object 
+        End_Object
 
         Object ojugadorNombre is a cWebForm
             Entry_Item jugador.Nombre
@@ -55,7 +55,7 @@ Object oJugadorZoom is a cWebView
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "Nombre"
-        End_Object 
+        End_Object
 
         Object ojugadorApellido is a cWebForm
             Entry_Item jugador.Apellido
@@ -63,44 +63,30 @@ Object oJugadorZoom is a cWebView
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "Apellido"
-        End_Object 
+        End_Object
 
-        Object ojugadorNacionalidad is a cWebForm
+        Object ojugadorNacionalidad is a cWebCombo
             Entry_Item jugador.Nacionalidad
             Set piColumnSpan to 10
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
             Set psLabel to "Nacionalidad"
-        End_Object 
+            Set pbAddEmptyItem to True
+            Set psEmptyItemDescription to "-- Selecciona una nacionalidad --"
+            Set peSortItems to csDescription
+        End_Object
 
-        Object oequipoID is a cWebForm
-            Entry_Item equipo.ID
-            Set piColumnSpan to 2
+        Object ojugadorEquipoID is a cWebCombo
+            Entry_Item jugador.EquipoID
+            Set piColumnSpan to 10
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
-            Set psLabel to "EquipoID"
-            Set pbPromptButton to True
-
-// ToDo: Fill in the from-child parent Select view object name for navigate forward
-WebRegisterPath ntNavigateForward oEquipoSelect
-
-            Procedure OnPrompt
-                Send NavigatePath
-            End_Procedure
-        End_Object 
-
-        Object oVerPosicionesBtn is a cWebButton
-            Set piColumnSpan to 4
-            Set piColumnIndex to 0
-            Set psCaption to "Ver posiciones"
-
-            WebRegisterPath ntNavigateForwardCustom oPosicionSelect
-
-            Procedure OnClick
-                Send NavigatePath
-            End_Procedure
+            Set psLabel to "Equipo"
+            Set pbAddEmptyItem to True
+            Set psEmptyItemDescription to "-- Sin equipo --"
+            Set peSortItems to csDescription
         End_Object
-    End_Object 
+    End_Object
 
     Object oActionGroup is a cWebMenuGroup
 
@@ -112,7 +98,7 @@ WebRegisterPath ntNavigateForward oEquipoSelect
                 Send Request_Save
             End_Procedure
 
-        End_Object 
+        End_Object
 
         Object oEditBtn is a cWebMenuItem
             Set psCSSClass to "WebEditMenuItem"
@@ -122,7 +108,7 @@ WebRegisterPath ntNavigateForward oEquipoSelect
                 Send SetActionButtons
             End_Procedure
 
-        End_Object 
+        End_Object
 
         Object oDeleteBtn is a cWebMenuItem
             Set psCSSClass to "WebDeleteMenuItem"
@@ -133,7 +119,7 @@ WebRegisterPath ntNavigateForward oEquipoSelect
                 Send Request_Delete
             End_Procedure
 
-        End_Object 
+        End_Object
 
         Object oCancelChangesBtn is a cWebMenuItem
             Set psCSSClass to "WebIcon_Refresh"
@@ -143,8 +129,8 @@ WebRegisterPath ntNavigateForward oEquipoSelect
                 Send RefreshRecord
             End_Procedure
 
-        End_Object 
-    End_Object 
+        End_Object
+    End_Object
 
     Procedure SetActionButtons
         tWebNavigateData NavigateData
@@ -155,7 +141,6 @@ WebRegisterPath ntNavigateForward oEquipoSelect
         Get GetNavigateData to NavigateData
         Get HasRecord of hoDD to bHasRecord
 
-        // let's hide all buttons and then Show the ones we want
         WebSet pbRender of oEditBtn to False
         WebSet pbRender of oSaveBtn to False
         WebSet pbRender of oCancelChangesBtn to False
@@ -172,11 +157,9 @@ WebRegisterPath ntNavigateForward oEquipoSelect
     End_Procedure
 
     Procedure OnViewSaved Handle hoServer Boolean bChanged
-        // Close after save
         Send NavigateClose Self
     End_Procedure
 
-    // this will close the view after a delete
     Procedure OnViewDeleted Handle hoDDO
         Send NavigateClose Self
     End_Procedure
@@ -184,18 +167,15 @@ WebRegisterPath ntNavigateForward oEquipoSelect
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
         Case Begin
             Case (NavigateData.eNavigateType = nfFromMain)
-                // If from main, this is a propbably a main file Select to Zoom.
                 Case Break
 
             Case (NavigateData.eNavigateType = nfFromParent)
-                // If from parent, this is a constrained drill down.
                 Case Break
 
             Case (NavigateData.eNavigateType = nfFromChild)
-                // If from child, this is a probably a parent Zoom from a Zoom.
                 Case Break
 
-            Case Else // must be nfUndefined
+            Case Else
 
         Case End
 
@@ -203,4 +183,4 @@ WebRegisterPath ntNavigateForward oEquipoSelect
 
     End_Procedure
 
-End_Object 
+End_Object

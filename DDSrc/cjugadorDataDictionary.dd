@@ -1,4 +1,5 @@
-﻿Use DataDict.pkg
+Use DataDict.pkg
+Use DdValTbl.pkg
 
 Open jugador
 Open equipo
@@ -12,9 +13,25 @@ Class cjugadorDataDictionary is a DataDictionary
         Set Add_Server_File to equipo.File_Number
 
         Set Foreign_Field_Option DD_KEYFIELD DD_NOPUT to True
-        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to True
+        Set Foreign_Field_Option DD_KEYFIELD DD_FINDREQ to False
         Set Foreign_Field_Option DD_INDEXFIELD DD_NOPUT to True
         Set Foreign_Field_Option DD_DEFAULT DD_DISPLAYONLY to True
+
+        Object oJugadorNacionalidadVT is a CodeValidationTable
+            Set Type_Value to "NACIONALID"
+            Set Allow_Blank_State to True
+        End_Object
+
+        Object oJugadorEquipoVT is a FileValidationTable
+            Set Main_File to equipo.File_Number
+            Set Ordering to 2
+            Set Code_Field to 1
+            Set Description_Field to 2
+            Set Allow_Blank_State to True
+        End_Object
+
+        Set Field_Value_Table jugador.Nacionalidad to oJugadorNacionalidadVT
+        Set Field_Value_Table jugador.EquipoID to oJugadorEquipoVT
 
     End_Procedure
 
